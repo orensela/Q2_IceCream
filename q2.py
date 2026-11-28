@@ -67,6 +67,23 @@ class IceCreamApp(QWidget):
         if not file_path:
             return
 
+        self.temperatures = []
+        self.revenues = []
+
+        with open(file_path, "r", encoding="utf-8") as f:
+            lines = f.readlines()
+
+        for line in lines[1:]:
+            line = line.strip()
+            if line:
+                parts = line.split(",")
+                temp = float(parts[0].strip())
+                rev = float(parts[1].strip())
+                self.temperatures.append(temp)
+                self.revenues.append(rev)
+
+        self.plot_data()
+
     def plot_data(self):
         self.figure.clear()
         ax = self.figure.add_subplot(111)
