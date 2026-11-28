@@ -1,5 +1,6 @@
 import sys
 import os
+import numpy as np
 from PySide6.QtWidgets import (
     QApplication, QWidget, QVBoxLayout, QHBoxLayout,
     QPushButton, QFileDialog, QMessageBox
@@ -90,6 +91,21 @@ class IceCreamApp(QWidget):
 
         if self.temperatures and self.revenues:
             ax.scatter(self.temperatures, self.revenues, s=1)
+
+            m, b = np.polyfit(self.temperatures, self.revenues, 1)
+            x_line = np.array([min(self.temperatures), max(self.temperatures)])
+            y_line = m * x_line + b
+            ax.plot(x_line, y_line, color="red", linewidth=1.5)
+
+            sign = "+" if b >= 0 else "-"
+            eq_text = f"y = {m:.2f}x {sign} {abs(b):.2f}"
+            ax.text(
+                0.05, 0.92, eq_text,
+                transform=ax.transAxes,
+                fontsize=11,
+                color="red",
+                bbox=dict(facecolor="white", alpha=0.8, edgecolor="red")
+            )
 
         ax.set_title("Ice Cream Revenue vs. Temperature")
         ax.set_xlabel("Temperature (°C)")
