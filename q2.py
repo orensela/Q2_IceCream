@@ -87,8 +87,16 @@ class IceCreamApp(QWidget):
     def plot_data(self):
         self.figure.clear()
         ax = self.figure.add_subplot(111)
-        ax.plot([1, 2, 3, 4], [10, 20, 25, 30])
-        ax.set_title("Temporary Graph")
+
+        if self.temperatures and self.revenues:
+            ax.scatter(self.temperatures, self.revenues, s=1)
+
+        ax.set_title("Ice Cream Revenue vs. Temperature")
+        ax.set_xlabel("Temperature (°C)")
+        ax.set_ylabel("Revenue ($)")
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+
         self.canvas.draw()
 
 
